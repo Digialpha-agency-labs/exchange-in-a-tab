@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{h1}} | {{name}}</title>
+<meta name="description" content="{{intro}} {{about}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="https://digialpha-agency-labs.github.io/exchange-in-a-tab/">
+<link rel="alternate" hreflang="fa" href="https://digialpha-agency-labs.github.io/exchange-in-a-tab/fa.html">
+<link rel="alternate" hreflang="x-default" href="https://digialpha-agency-labs.github.io/exchange-in-a-tab/">
+<style>/*CSS*/</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"{{name}}","url":"{{url}}","inLanguage":"{{lang}}","applicationCategory":"DeveloperApplication","operatingSystem":"Any modern browser","description":"{{schema}}","author":{"@type":"Person","name":"{{maker}}","worksFor":{"@type":"Organization","name":"Digi Alpha (دیجی آلفا)","url":"https://digialpha.agency"}},"publisher":{"@type":"Organization","name":"Digi Alpha (دیجی آلفا)","url":"https://digialpha.agency"}}</script>
+</head>
+<body>
+<header id="top">
+  <div class="ask">
+    <div class="title"><h1>{{h1}}</h1><a id="lang" href="{{other}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a></div>
+    <p>{{intro}} {{intro2}}</p>
+  </div>
+  <div class="zero" id="zero">
+    <output id="big" dir="ltr" aria-live="off" aria-label="{{bigLabel}}">0.00000</output>
+    <p class="sum"><span>{{all}} <b id="sum" dir="ltr">0</b></span> <span>{{minus}} <b id="paid" dir="ltr">0</b></span></p>
+    <p class="checks" id="checks">{{starting}}</p>
+  </div>
+</header>
+
+<section class="alarm" id="alarm" hidden aria-live="assertive">
+  <div><h2 id="alarm-title"></h2><p id="alarm-text"></p></div>
+  <div class="row"><button id="before">{{before}}</button><button id="fix" class="main">{{fix}}</button></div>
+</section>
+
+<section class="unnoticed" id="unnoticed" hidden aria-live="polite">
+  <div><h2>{{unnoticed}}</h2><p>{{unnoticedText}}</p></div>
+  <div class="row"><button data-do="compare" class="main">{{compare}}</button></div>
+</section>
+
+<main>
+  <section class="field" aria-label="{{fieldLabel}}">
+    <div class="row acts">
+      <button id="drop" class="main">{{drop}}</button>
+      <button id="raise">{{raise}}</button>
+      <div class="pop"><button id="plant" aria-expanded="false" aria-controls="bugs">{{plant}}</button>
+        <div id="bugs" hidden>
+          <p>{{bugs}}</p>
+{{bugButtons}}
+        </div></div>
+      <p id="say" role="status"></p>
+    </div>
+    <div class="canvas" dir="ltr"><canvas id="chart" role="img" aria-label="{{chartLabel}}"></canvas><div id="tip" dir="{{dir}}" hidden></div></div>
+    <p class="legend"><i class="dot up"></i>{{up}} <i class="dot down"></i>{{down}} <i class="ring out"></i>{{ringOut}} <i class="ring cut"></i>{{ringCut}} <span>{{dots}}</span></p>
+    <p id="story"></p><p id="told-once" class="sr" role="status"></p>
+  </section>
+
+  <aside class="book" aria-label="{{book}}">
+    <div class="seg" role="group" aria-label="{{market}}"><button data-market="1" aria-pressed="true">{{perp}}</button><button data-market="0" aria-pressed="false">{{spot}}</button></div>
+    <table dir="ltr"><thead><tr><th scope="col">{{price}}</th><th scope="col">TAB</th></tr></thead><tbody id="asks"></tbody><tbody id="mid"><tr><td id="last" colspan="2"></td></tr></tbody><tbody id="bids"></tbody></table>
+  </aside>
+
+  <section class="paid" aria-label="{{who}}">
+    <h2 id="paid-title">{{who}}</h2>
+    <div class="bar" id="bar" aria-hidden="true"><i class="own"></i><i class="fund"></i><i class="win"></i></div>
+    <dl>
+      <div class="own"><dt>{{own}}</dt><dd id="own" dir="ltr">0</dd></div>
+      <div class="fund"><dt>{{fund}}</dt><dd id="fund" dir="ltr">0</dd></div>
+      <div class="win"><dt>{{win}}</dt><dd id="win" dir="ltr">0</dd></div>
+    </dl>
+  </section>
+
+  <section class="led" aria-label="{{ledLabel}}">
+    <h2 id="cmd">{{ledger}}</h2>
+    <div class="post" tabindex="0" role="region" aria-label="{{ledLabel}}"><table><tbody id="posts"></tbody></table><p id="post-note"></p></div>
+  </section>
+
+  <section class="you" aria-label="{{youLabel}}">
+    <h2>{{you}}</h2>
+    <p id="mine"></p>
+    <form id="trade" class="row" novalidate>
+      <label>TAB <input id="qty" dir="ltr" type="number" min="0.001" max="1000" step="any" value="20" inputmode="decimal"></label>
+      <label id="levl">{{lev}} <select id="lev" dir="ltr"><option>2</option><option>5</option><option selected>10</option><option>20</option></select></label>
+      <button type="submit" value="0" class="buy">{{buy}}</button><button type="submit" value="1" class="sell">{{sell}}</button><button type="button" id="flat">{{close}}</button>
+    </form>
+    <p id="told" role="status"></p>
+  </section>
+</main>
+
+<section class="deck" aria-label="{{time}}">
+  <div class="row">
+    <div class="keys" dir="ltr"><button id="back" aria-label="{{back}}" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 3v14L4 10z"/></svg></button>
+    <button id="stop" aria-label="{{pause}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+    <button id="fwd" aria-label="{{fwd}}" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7z"/></svg></button></div>
+    <div class="seg" role="group" aria-label="{{speed}}"><button data-speed="watch" aria-pressed="true">{{watch}}</button><button data-speed="fast" aria-pressed="false">{{fast}}</button><button data-speed="flat" aria-pressed="false">{{flat}}</button></div>
+    <p class="where"><b id="seq" dir="ltr">0</b> <span id="rate"></span><b id="small" dir="ltr" aria-hidden="true">0.00000</b></p>
+    <p class="fp">{{print}} <code id="digest" dir="ltr"></code></p>
+    <button class="wide" data-do="verify">{{replay}}</button><button class="wide" data-do="link">{{copy}}</button><button id="live">{{live}}</button>
+  </div>
+  <div class="track" dir="ltr"><canvas id="line" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1" value="1" step="1" aria-label="{{slider}}"></div>
+</section>
+
+<article>
+  <h2>{{a1}}</h2>
+  <p>{{a1p}}</p>
+  <p class="row"><button data-do="verify">{{replay}}</button><button data-do="link">{{copy}}</button></p>
+  <p id="proof" role="status"></p>
+  <h2>{{a2}}</h2>
+  <p>{{a2p}}</p>
+  <h2>{{a3}}</h2>
+  <p>{{a3p}}</p>
+  <p>{{a3zero}}</p>
+  <p class="row"><button data-do="compare">{{compare}}</button></p>
+  <p id="compared" role="status"></p>
+  <h2>{{a4}}</h2>
+  <p>{{a4p}}</p>
+  <p class="by">{{by}}</p>
+</article>
+<script type="text/plain" id="engine">/*ENGINE*/</script>
+<script>/*PAGE*/</script>
+</body>
+</html>
